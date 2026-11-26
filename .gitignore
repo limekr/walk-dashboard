@@ -1,0 +1,8 @@
+# 이 PC에서만 쓰는 설정
+.claude/
+
+# 실수로 건강 데이터가 올라가지 않게 막는다
+walk-backup-*.json
+export.zip
+export.xml
+apple_health_export/

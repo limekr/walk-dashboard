@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>테스트</title>
+<pre id="out">실행 중…</pre>
+<script type="module">
+  import { cases } from './logic.test.mjs';
+  let failed = 0;
+  const lines = cases.map(({ name, fn }) => {
+    try { fn(); return `통과  ${name}`; }
+    catch (error) { failed += 1; return `실패  ${name}: ${error.message}`; }
+  });
+  document.getElementById('out').textContent = [...lines, `총 ${cases.length}개, 실패 ${failed}개`].join('\n');
+</script>
+</html>

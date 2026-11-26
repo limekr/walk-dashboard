@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>걷기 대시보드</title>
+  <meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="걷기">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>걷기</h1>
+      <button type="button" class="primary" data-action="import">데이터 가져오기</button>
+    </header>
+
+    <p id="message" class="message" role="status" hidden></p>
+    <p id="sample-banner" class="message" hidden>
+      샘플 데이터를 보고 있어요. 저장되지 않습니다.
+      <button type="button" class="link" data-action="exit-sample">끝내기</button>
+    </p>
+
+    <form id="paste-box" class="card" hidden>
+      <label for="paste-text">단축어 결과를 여기에 붙여넣으세요</label>
+      <textarea id="paste-text" rows="6" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="row">
+        <button type="submit" class="primary">저장</button>
+        <button type="button" data-action="close-paste">닫기</button>
+      </div>
+    </form>
+
+    <section id="empty" class="card" hidden>
+      <h2>아직 기록이 없어요</h2>
+      <ol>
+        <li>아이폰에서 걷기 단축어를 실행하세요.</li>
+        <li>이 앱으로 돌아와 <b>데이터 가져오기</b>를 누르세요.</li>
+        <li>붙여넣기 확인이 뜨면 허용하세요.</li>
+      </ol>
+      <button type="button" data-action="sample">샘플 데이터로 둘러보기</button>
+    </section>
+
+    <div id="dashboard" hidden>
+      <section class="card" aria-labelledby="latest-label">
+        <p id="latest-label" class="label"></p>
+        <p class="hero"><span id="latest-steps"></span> <small>걸음</small></p>
+        <p class="sub">거리 <b id="latest-km"></b></p>
+        <p id="imported-at" class="note"></p>
+      </section>
+
+      <div class="segmented" role="group" aria-label="기간">
+        <button type="button" data-unit="week">주</button>
+        <button type="button" data-unit="month">월</button>
+        <button type="button" data-unit="year">연</button>
+      </div>
+      <div class="segmented" role="group" aria-label="항목">
+        <button type="button" data-metric="steps">걸음 수</button>
+        <button type="button" data-metric="km">거리</button>
+      </div>
+
+      <section class="card">
+        <div class="period">
+          <button type="button" id="prev" aria-label="이전 기간">‹</button>
+          <h2 id="period-title" aria-live="polite"></h2>
+          <button type="button" id="next" aria-label="다음 기간">›</button>
+        </div>
+        <p id="chart-caption" class="label"></p>
+        <p id="readout" class="readout" aria-live="polite"></p>
+        <div id="chart"></div>
+        <details>
+          <summary>표로 보기</summary>
+          <table>
+            <thead><tr><th scope="col">기간</th><th scope="col" id="table-metric"></th></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="tiles" aria-label="기간 통계">
+        <div class="card"><p class="label">합계</p><p id="stat-total" class="value"></p><p id="stat-count" class="note"></p></div>
+        <div class="card"><p class="label">일평균</p><p id="stat-average" class="value"></p><p class="note">기록 있는 날 기준</p></div>
+        <div class="card"><p class="label">최고 기록</p><p id="stat-best" class="value"></p><p id="stat-best-date" class="note"></p></div>
+        <div class="card"><p class="label">직전 기간 대비</p><p id="stat-change" class="value"></p><p id="stat-change-note" class="note"></p></div>
+      </section>
+      <p id="distance-note" class="note" hidden>거리는 건강 앱의 ‘걷기 + 달리기 거리’라서 달리기도 포함돼요.</p>
+    </div>
+
+    <section class="card manage">
+      <h2>데이터 관리</h2>
+      <button type="button" data-action="open-paste">직접 붙여넣기</button>
+      <button type="button" data-action="backup">백업 파일 저장</button>
+      <button type="button" data-action="restore">백업에서 복원</button>
+      <button type="button" class="danger" data-action="delete">전체 삭제</button>
+      <input type="file" id="restore-file" accept=".json,application/json" hidden>
+      <p class="note">기록은 이 기기에만 저장되고 앱이 밖으로 보내지 않아요. iOS가 저장 공간을 지울 수 있으니 가끔 백업해 두세요.</p>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
